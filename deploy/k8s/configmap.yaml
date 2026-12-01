@@ -3,6 +3,8 @@ kind: ConfigMap
 metadata:
   name: stockpilot-config
   namespace: stockpilot
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
 data:
   APP_ENV: "production"
   DOCS_ENABLED: "true"

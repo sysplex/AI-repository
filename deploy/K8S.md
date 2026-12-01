@@ -12,7 +12,9 @@ deploy/k8s/
 ├── namespace.yaml           # 专有命名空间 stockpilot
 ├── configmap.yaml           # 通用环境变量配置
 ├── secret.example.yaml      # 敏感凭据模板（数据库连接串、SECRET_KEY）
-├── migrate-job.yaml         # Alembic 数据库迁移一次性任务
+├── postgres.yaml            # PostgreSQL 16 + Longhorn PVC (5Gi) 持久化存储
+├── redis.yaml               # Redis 7 + Longhorn PVC (1Gi) 持久化存储
+├── migrate-job.yaml         # Alembic 数据库迁移 Argo CD Sync Hook（Wave 0）
 ├── api-deployment.yaml      # FastAPI 后端无状态 Deployment（多副本滚动更新）
 ├── api-service.yaml         # ClusterIP 服务暴露
 ├── worker-deployment.yaml   # ARQ 异步任务后台工作进程

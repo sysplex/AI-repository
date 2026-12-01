@@ -3,6 +3,10 @@ kind: Job
 metadata:
   name: stockpilot-migrate
   namespace: stockpilot
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+    argocd.argoproj.io/sync-wave: "0"
   labels:
     app.kubernetes.io/name: stockpilot
     app.kubernetes.io/component: migrate
@@ -16,6 +20,11 @@ spec:
         app.kubernetes.io/component: migrate
     spec:
       restartPolicy: OnFailure
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
       containers:
         - name: migrate
           image: 192.168.50.36:30088/stockpilot/stockpilot-app:v1.0.0

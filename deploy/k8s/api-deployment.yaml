@@ -3,6 +3,8 @@ kind: Deployment
 metadata:
   name: stockpilot-api
   namespace: stockpilot
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
   labels:
     app.kubernetes.io/name: stockpilot
     app.kubernetes.io/component: api
